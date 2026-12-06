@@ -160,6 +160,7 @@ search:
     title: Use system default theme
   theme: Theme
 selected_publications: selected publications
+awards_heading: honors and awards
 metrics:
   publications: publications
   citations: citations

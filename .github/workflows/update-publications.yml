@@ -2,7 +2,7 @@ name: Update publications
 
 on:
   schedule:
-    - cron: "0 4 * * 1" # Every Monday at 04:00 UTC (~05:00/06:00 Warsaw)
+    - cron: "0 4 1 * *" # Every 1 day of Month at 04:00 UTC (~05:00/06:00 Warsaw)
   workflow_dispatch:
 
 permissions:

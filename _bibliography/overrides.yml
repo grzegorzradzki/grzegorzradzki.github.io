@@ -1,7 +1,7 @@
-# Manual overrides and extra DOIs for scripts/update_publications.py.
+# Manual overrides, extra DOIs, and non-Crossref manual entries for scripts/update_publications.py.
 # Keys under `entries` are lowercase DOIs.
 
-# Papers not yet linked to the ORCID record by the publisher:
+# Papers with active Crossref DOIs not yet linked to the ORCID record by the publisher:
 extra_dois:
   - 10.1016/j.ifacol.2025.09.353
 
@@ -9,7 +9,7 @@ extra_dois:
 doi_aliases:
   10.23743/acs-2019-17: 10.35784/acs-2019-17
 
-# Per-paper BibTeX field overrides (`selected`, `abbr`, `author`, `pdf`, `hidden`, etc.):
+# Per-paper BibTeX field overrides (`selected`, `abbr`, `author`, `award`, `award_name`, `pdf`, `hidden`, etc.):
 entries:
   10.1109/access.2026.3725984:
     selected: "true"
@@ -19,6 +19,36 @@ entries:
     selected: "true"
   10.3390/su17156747:
     selected: "true"
+  10.1007/978-3-030-86887-1_1:
+    award_name: "Best Paper Award"
+    award: "Best Paper Award — 18th International Conference on Distributed Computing and Artificial Intelligence (DCAI 2021)."
   10.1016/j.ifacol.2025.09.353:
     # Publisher deposited first/last names swapped in Crossref metadata
     author: "Radzki, Grzegorz and Bocewicz, Grzegorz and Nielsen, Izabela and Jasiulewicz-Kaczmarek, Małgorzata and Banaszak, Zbigniew"
+
+# Papers whose DOI is not yet registered in Crossref / proceedings in press.
+# Once they appear in ORCID/OpenAlex with an active Crossref DOI, title deduplication avoids duplicates.
+manual_entries:
+  - ENTRYTYPE: article
+    abbr: MPER
+    title: "Optimizing Food Traceability Technologies in Manufacturing Industries: A Multi-Criteria Decision Analysis Using TOPSIS"
+    author: "Hawkins, Elif Cirkin and Pullakhandam, Anjana Sai and Radzki, Grzegorz and Radovanovic, Marko and Jovcić, Stefan"
+    journal: "Management and Production Engineering Review"
+    volume: "17"
+    number: "3"
+    pages: "1--16"
+    year: "2026"
+    month: "Sep"
+    issn: "2082-1344"
+    website: "https://wydawnictwo.pan.pl/index.php/mper/article/view/3528"
+    abstract: "As food safety concerns continue to escalate, robust food traceability systems have become a critical necessity in the food manufacturing industry. A comprehensive analysis of novel technologies and traceability techniques has been presented in this study. These technologies and approaches include Radio Frequency Identification (RFID), barcode technology, blockchain, Internet of Things (IoT), DNA barcoding and enterprise resource planning (ERP). The research aims to determine which of these novel technologies offers the ideal solution for effective food traceability technology by using the TOPSIS approach. The analysis encompasses a comprehensive examination of the primary factors such as cost, accuracy, compatibility, reliability, scalability, data security and privacy, and user-friendliness affecting technology selection, accompanied by weighted allocations for each aspect. Emphasising the critical role of Food Traceability Systems (FTS) in averting recent outbreaks, the study also integrates insights from expert opinion interviews along with comprehensive surveys, involving eleven experts with diverse professional backgrounds and experience levels ranging from 1 to 18 years, including roles such as quality control, factory and production management. Findings from this study underscore the importance of balancing technological efficiency with industry-specific practicalities. While barcode technology remains dominant, achieving a performance score of 0.699, IoT closely followed barcode technology with a performance score of 0.523, while blockchain, DNA Barcoding, ERP, and RFID achieved 0.448, 0.386, 0.368, and 0.306 respectively, each presenting unique trade-offs requiring strategic managerial consideration."
+
+  - ENTRYTYPE: inproceedings
+    abbr: SCaLE
+    title: "Feasibility-First Coordination of Medical Supply Deliveries and Emergency Healthcare Teams: A Two-Layer STTS Framework"
+    author: "Banaszak, Zbigniew and Bocewicz, Grzegorz and Radzki, Grzegorz and Jasiulewicz-Kaczmarek, Małgorzata"
+    booktitle: "International Conference on Supply Chain and Logistics Engineering (SCaLE 2026)"
+    year: "2026"
+    month: "Nov"
+    award_name: "Best Paper Award"
+    award: "Best Paper Award — International Conference on Supply Chain and Logistics Engineering (SCaLE 2026), University of Moratuwa, Sri Lanka."

@@ -65,6 +65,8 @@ VENUE_ABBR_RULES: list[tuple[str, str]] = [
     ("sustainability", "Sustainability"),
     ("mathematical biosciences and engineering", "MBE"),
     ("applied computer science", "ACS"),
+    ("management and production engineering review", "MPER"),
+    ("supply chain and logistics engineering", "SCaLE"),
     ("ifac-papersonline", "IFAC"),
     ("fuzzy systems", "FUZZ-IEEE"),
     ("information systems development", "ISD"),
@@ -96,6 +98,9 @@ FIELD_ORDER = [
     "openalex_citations",
     "scopus_citations",
     "selected",
+    "award_name",
+    "award",
+    "html",
     "pdf",
     "code",
     "slides",
@@ -136,9 +141,9 @@ def ascii_slug(text: str) -> str:
     return "".join(ch for ch in nfkd if ch.isascii() and ch.isalpha()).lower()
 
 
-def load_overrides() -> tuple[list[str], dict[str, str], dict[str, dict[str, Any]]]:
+def load_overrides() -> tuple[list[str], dict[str, str], dict[str, dict[str, Any]], list[dict[str, Any]]]:
     if not OVERRIDES_PATH.exists():
-        return [], {}, {}
+        return [], {}, {}, []
     data = yaml.safe_load(OVERRIDES_PATH.read_text(encoding="utf-8")) or {}
     aliases = {
         norm_doi(k): norm_doi(v)
@@ -149,7 +154,8 @@ def load_overrides() -> tuple[list[str], dict[str, str], dict[str, dict[str, Any
         norm_doi(k, aliases): (v or {})
         for k, v in (data.get("entries") or {}).items()
     }
-    return extra, aliases, entries
+    manual = [dict(m) for m in (data.get("manual_entries") or []) if isinstance(m, dict)]
+    return extra, aliases, entries, manual
 
 
 def load_existing_bib(aliases: dict[str, str]) -> dict[str, dict[str, str]]:
@@ -464,7 +470,7 @@ def main() -> int:
     ap.add_argument("--allow-shrink", action="store_true", help="Allow fewer entries than currently in papers.bib")
     args = ap.parse_args()
 
-    extra_dois, aliases, per_entry_overrides = load_overrides()
+    extra_dois, aliases, per_entry_overrides, manual_entries = load_overrides()
     existing_by_doi = load_existing_bib(aliases)
 
     session = requests.Session()
@@ -556,6 +562,15 @@ def main() -> int:
                 None,
             )
         )
+
+    for m in manual_entries:
+        mdoi = norm_doi(m.get("doi"), aliases)
+        entry = normalize_entry({k: str(v) for k, v in m.items()}, mdoi, oa_by_doi.get(mdoi) if mdoi else None)
+        tkey = norm_title_key(entry.get("title", ""))
+        if not tkey or tkey in seen_title_keys:
+            continue
+        seen_title_keys.add(tkey)
+        entries.append(entry)
 
     prev_count = len(existing_by_doi)
     if prev_count > 0 and len(entries) < int(prev_count * 0.9) and not args.allow_shrink:

@@ -77,6 +77,38 @@ layout: default
       {% include latest_posts.liquid %}
     {% endif %}
 
+    <!-- Honors & Awards -->
+    {% if site.data.awards and site.data.awards.size > 0 %}
+      <h2>{{ site.data[site.active_lang].strings.awards_heading }}</h2>
+      <div class="awards-list">
+        {% for item in site.data.awards %}
+          <div class="award-item">
+            <div class="award-year">{{ item.year }}</div>
+            <div class="award-body">
+              <div class="award-header">
+                <span class="award-pill"><i class="ti ti-trophy"></i> {{ item.title }}</span>
+                <span class="award-venue">
+                  {% if site.active_lang == 'pl' %}{{ item.venue_pl }}{% else %}{{ item.venue_en }}{% endif %}
+                </span>
+              </div>
+              {% if item.paper %}
+                <div class="award-paper">
+                  {% if item.doi %}
+                    <a href="https://doi.org/{{ item.doi }}"><em>{{ item.paper }}</em></a>
+                  {% else %}
+                    <em>{{ item.paper }}</em>
+                  {% endif %}
+                  {% if item.authors %}
+                    <span class="award-authors">({{ item.authors }})</span>
+                  {% endif %}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
     <!-- Selected papers -->
     {% if page.selected_papers %}
       <h2>

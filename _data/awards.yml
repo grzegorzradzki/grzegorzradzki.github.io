@@ -1,0 +1,16 @@
+# Academic awards and distinctions displayed on the home page (PL/EN).
+
+- year: 2026
+  title: Best Paper Award
+  venue_pl: International Conference on Supply Chain and Logistics Engineering (SCaLE 2026), University of Moratuwa, Sri Lanka
+  venue_en: International Conference on Supply Chain and Logistics Engineering (SCaLE 2026), University of Moratuwa, Sri Lanka
+  paper: "Feasibility-First Coordination of Medical Supply Deliveries and Emergency Healthcare Teams: A Two-Layer STTS Framework"
+  authors: Z. Banaszak, G. Bocewicz, G. Radzki, M. Jasiulewicz-Kaczmarek
+
+- year: 2021
+  title: Best Paper Award
+  venue_pl: 18th International Conference on Distributed Computing and Artificial Intelligence (DCAI 2021)
+  venue_en: 18th International Conference on Distributed Computing and Artificial Intelligence (DCAI 2021)
+  paper: "Declarative Approach to UAVs Mission Contingency Planning in Dynamic Environments"
+  authors: G. Radzki, M. Relich, G. Bocewicz, Z. Banaszak
+  doi: 10.1007/978-3-030-86887-1_1

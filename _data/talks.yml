@@ -1,6 +1,20 @@
 # Conference presentations (displayed on /talks/ and /en/talks/ in reverse chronological order).
 # Edit manually to add new conferences.
 
+- date: 2026-08-23
+  acronym: IFAC-WC 2026
+  name: 23rd IFAC World Congress
+  dates: "23–28.08.2026"
+  place_pl: Pusan (Busan), Korea Południowa
+  place_en: Busan, South Korea
+
+- date: 2026-05-06
+  acronym: Automation 2026
+  name: "XXX Konferencja Naukowo-Techniczna: Automatyzacja — Nowości i Perspektywy"
+  dates: "06–07.05.2026"
+  place_pl: Warszawa, Polska
+  place_en: Warsaw, Poland
+
 - date: 2025-06-26
   acronym: DCAI 2025
   name: 22nd International Conference on Distributed Computing and Artificial Intelligence

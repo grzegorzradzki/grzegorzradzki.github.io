@@ -49,4 +49,3 @@ docker compose up
 
 1. W ustawieniach repozytorium otwórz **Settings → Pages**.
 2. W sekcji **Build and deployment → Source** wybierz **Deploy from a branch**, a jako gałąź ustaw **`gh-pages` / `/ (root)`**.
-3. *(Opcjonalnie)* Jeśli zmienisz nazwę repozytorium na `grzegorzradzki.github.io`, zmień w `_config.yml` pole `baseurl: /gradzki.github.io` na `baseurl: ""`.

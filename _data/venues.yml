@@ -1,0 +1,65 @@
+"Journal":
+  color: "#1e40af"
+
+"Conf.":
+  color: "#0f766e"
+
+"Chapter":
+  color: "#6d28d9"
+
+"IEEE Access":
+  url: https://ieeeaccess.ieee.org/
+  color: "#1e40af"
+
+"JINT":
+  url: https://link.springer.com/journal/10846
+  color: "#1e40af"
+
+"Enterprise IS":
+  url: https://www.tandfonline.com/journals/teis20
+  color: "#1e40af"
+
+"Sensors":
+  url: https://www.mdpi.com/journal/sensors
+  color: "#1d4ed8"
+
+"Energies":
+  url: https://www.mdpi.com/journal/energies
+  color: "#1d4ed8"
+
+"Appl. Sci.":
+  url: https://www.mdpi.com/journal/applsci
+  color: "#1d4ed8"
+
+"Sustainability":
+  url: https://www.mdpi.com/journal/sustainability
+  color: "#047857"
+
+"MBE":
+  url: https://www.aimspress.com/journal/MBE
+  color: "#1e40af"
+
+"ACS":
+  color: "#1e40af"
+
+"LNCS":
+  url: https://www.springer.com/gp/computer-science/lncs
+  color: "#6d28d9"
+
+"LNNS":
+  color: "#6d28d9"
+
+"AISC":
+  color: "#6d28d9"
+
+"Studies in Sys.":
+  color: "#6d28d9"
+
+"IFAC":
+  color: "#0f766e"
+
+"FUZZ-IEEE":
+  color: "#0f766e"
+
+"ISD":
+  color: "#0f766e"

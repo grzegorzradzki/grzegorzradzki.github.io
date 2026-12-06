@@ -1,0 +1,176 @@
+archive:
+  prefix: archiwum
+  category_suffix: w tej kategorii
+  tag_suffix: z tym tagiem
+  year_suffix: z tego roku
+bibliography:
+  abstract: Abstrakt
+  awarded: Nagroda
+  blog: Blog
+  book_prefix: W
+  citations: cytowań
+  code: Kod
+  last_author_prefix: i
+  poster: Plakat
+  slides: Slajdy
+  supp: Materiały
+  video: Wideo
+  website: Strona
+blog:
+  navigation_title: blog
+categories:
+  fun: rozrywka
+  work: praca
+citation:
+  bibtex: "lub jako wpis BibTeX:"
+  introduction: "Jeśli ta praca była pomocna, zacytuj ją jako:"
+collections:
+  books: książki
+  posts: wpisy
+contact_note: ""
+cv:
+  address: Adres
+  area: Obszar
+  awarder: Przyznający
+  awards: Nagrody
+  basics: Informacje ogólne
+  certificates: Certyfikaty
+  city: Miasto
+  countryCode: Kod kraju
+  courses: Kursy
+  date: Data
+  education: Wykształcenie
+  email: E-mail
+  endDate: Data zakończenia
+  fluency: Biegłość
+  highlights: Najważniejsze
+  image: Zdjęcie
+  institution: Instytucja
+  interests: Zainteresowania
+  issuer: Wystawca
+  keywords: Słowa kluczowe
+  label: Etykieta
+  language: Język
+  languages: Języki
+  level: Poziom
+  location: Lokalizacja
+  name: Imię i nazwisko
+  network: Sieć
+  organization: Organizacja
+  phone: Telefon
+  position: Stanowisko
+  postalCode: Kod pocztowy
+  present: obecnie
+  profiles: Profile
+  projects: Projekty
+  publications: Publikacje
+  publisher: Wydawca
+  reference: Referencja
+  references: Referencje
+  region: Region
+  releaseDate: Data wydania
+  score: Wynik
+  skills: Umiejętności
+  startDate: Data rozpoczęcia
+  studyType: Rodzaj studiów
+  summary: Podsumowanie
+  table_of_contents: Spis treści
+  title: Tytuł
+  url: Url
+  username: Nazwa użytkownika
+  volunteer: Wolontariat
+  work: Praca
+footer:
+  copyright: Copyright
+  last_updated: "Ostatnia aktualizacja:"
+footer_text: >
+  Lista publikacji aktualizowana automatycznie na podstawie <a href="https://orcid.org/0000-0002-0688-1764">ORCID</a>, <a href="https://www.crossref.org/">Crossref</a> i <a href="https://openalex.org/">OpenAlex</a>.
+latest_posts: najnowsze wpisy
+months:
+  long:
+    january: stycznia
+    february: lutego
+    march: marca
+    april: kwietnia
+    may: maja
+    june: czerwca
+    july: lipca
+    august: sierpnia
+    september: września
+    october: października
+    november: listopada
+    december: grudnia
+  short:
+    january: sty
+    february: lut
+    march: mar
+    april: kwi
+    may: maj
+    june: cze
+    july: lip
+    august: sie
+    september: wrz
+    october: paź
+    november: lis
+    december: gru
+news: aktualności
+newsletter:
+  back: Wróć
+  error: "Ups! Coś poszło nie tak, spróbuj ponownie."
+  subscribe: zapisz się
+  subscribed: "Zapisano do newslettera."
+  subscribe_to_receive: "Zapisz się, aby otrzymywać powiadomienia:"
+  too_many_signups: "Zbyt wiele prób, spróbuj za chwilę"
+  wait: "Proszę czekać..."
+no_news: Brak aktualności...
+no_posts: "Brak wpisów..."
+pagination:
+  page: strona
+post:
+  created_in: Utworzono
+  created_by: przez
+  last_updated: ostatnia aktualizacja
+references: Bibliografia
+related_posts:
+  description: "Inne wpisy, które mogą Cię zainteresować:"
+  title: Podobał Ci się ten wpis?
+search:
+  dark_theme:
+    description: Przełącz stronę na motyw ciemny
+    title: Motyw ciemny
+  dropdown: Lista
+  email: Wyślij e-mail
+  footer:
+    close: zamknij
+    navigate: nawiguj
+    parent: wyżej
+    select: wybierz
+  languages: Języki
+  light_theme:
+    description: Przełącz stronę na motyw jasny
+    title: Motyw jasny
+  navigation: Menu nawigacji
+  news: Aktualności
+  placeholder: Zacznij pisać, aby wyszukać
+  posts: Wpisy
+  projects: Projekty
+  socials: Profile
+  system_theme:
+    description: Użyj motywu systemowego
+    title: Motyw systemowy
+  theme: Motyw
+selected_publications: wybrane publikacje
+metrics:
+  publications: publikacji
+  citations: cytowań
+  h_index: indeks h
+  source: "źródło: OpenAlex, aktualizacja"
+titles:
+  about: o mnie
+  publications: publikacje
+  talks: konferencje
+talks:
+  description: wystąpienia konferencyjne w odwrotnej kolejności chronologicznej
+publications:
+  description: "publikacje w odwrotnej kolejności chronologicznej, aktualizowane automatycznie z ORCID."
+site_description: Strona dr. inż. Grzegorza Radzkiego — Politechnika Koszalińska.

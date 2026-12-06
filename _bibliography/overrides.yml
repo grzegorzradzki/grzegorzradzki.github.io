@@ -1,0 +1,24 @@
+# Manual overrides and extra DOIs for scripts/update_publications.py.
+# Keys under `entries` are lowercase DOIs.
+
+# Papers not yet linked to the ORCID record by the publisher:
+extra_dois:
+  - 10.1016/j.ifacol.2025.09.353
+
+# Publisher DOI migrations (old DOI -> canonical Crossref/OpenAlex DOI):
+doi_aliases:
+  10.23743/acs-2019-17: 10.35784/acs-2019-17
+
+# Per-paper BibTeX field overrides (`selected`, `abbr`, `author`, `pdf`, `hidden`, etc.):
+entries:
+  10.1109/access.2026.3725984:
+    selected: "true"
+  10.1080/21681015.2025.2583199:
+    selected: "true"
+  10.3390/app152312727:
+    selected: "true"
+  10.3390/su17156747:
+    selected: "true"
+  10.1016/j.ifacol.2025.09.353:
+    # Publisher deposited first/last names swapped in Crossref metadata
+    author: "Radzki, Grzegorz and Bocewicz, Grzegorz and Nielsen, Izabela and Jasiulewicz-Kaczmarek, Małgorzata and Banaszak, Zbigniew"

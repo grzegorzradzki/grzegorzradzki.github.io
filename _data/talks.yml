@@ -1,71 +1,100 @@
-- date: 2019-05-22
-  html: >
-    XVI Krajowa Konferencja Studentów i Młodych Pracowników Nauki,
-    <b> KKSIMPN 2019</b>, (24-26.05.2019, Dąbki, Poland)
-
-- date: 2020-07-11
-  html: >
-    21th IFAC World Congress,
-    <b> IFAC-WC 2020</b>, (24-26.07.2020, online)
-
-- date: 2020-10-07
-  html: >
-    17th International Symposium on Distributed Computing and Artificial Intelligence,
-    <b> DCAI 2020</b>, (11-17.07.2020, online)
-
-- date: 2020-10-15
-  html: >
-    XVII Krajowa Konferencja Studentów i Młodych Pracowników Nauki,
-    <b> KKSIMPN 2021</b>, (15-16.10.2020, Dąbki, Poland)
-
-- date: 2020-11-30
-  html: >
-    12th International Conference on Computational Collective Intelligence,
-    <b> ICCCI 2020</b>, (30.11-03.12.2020, online)
-
-- date: 2021-07-11
-  html: >
-    IEEE International Conference on Fuzzy Systems,
-    <b>  FUZZ-IEEE 2021</b>, (11-14.07.2021, online)
-
-- date: 2021-10-07
-  html: >
-    18th International Symposium on Distributed Computing and Artificial Intelligence,
-    <b> DCAI 2020</b>, (6-8.10.2012, hybrid)
-
-- date: 2022-03-29
-  html: >
-    14th IFAC Workshop on Intelligent Manufacturing Systems,
-    <b> IMS 2022</b>, (29-30.03.2022, online)
-
-- date: 2022-05-26
-  html: >
-    XXVI Konferencja Naukowo-Techniczna, Automatyzacja-Nowości i Perspektywy,
-    <b> Automation 2022</b>, (26-27.05.2022, Warszawa)
-
-- date: 2023-03-07
-  html: >
-    XXVII Konferencja Naukowo-Techniczna, Automatyzacja-Nowości i Perspektywy,
-    <b> Automation 2023</b>, (07-08.03.2023, Warszawa)
-
-- date: 2023-05-17
-  html: >
-    I Konferencja naukowa Bezzałogowe statki powietrzne. Nowa era transportu i bezpieczeństwa państwa,
-    <b> BSP 2023</b>, (17-19.05.2023, Tarnobrzeg)
-
-- date: 2024-08-26
-  html: >
-    32nd International Conference on Information Systems Development,
-    <b> ISD 2024</b>, (26-28.08.2024, Gdańsk)
-
-- date: 2024-10-23
-  html: >
-    XXIII Krajowa Konferencja Automatyzacji Procesów Dyskretnych,
-    <b> KKAPD 2024</b>, (23-26.10.2024, Zakopane)
+# Conference presentations (displayed on /talks/ and /en/talks/ in reverse chronological order).
+# Edit manually to add new conferences.
 
 - date: 2025-06-26
-  html: >
-    22nd International Conference on Distributed Computing and Artificial Intelligence,
-    <b> DCAI 2025</b>, (25-27.06.2025, online)
+  acronym: DCAI 2025
+  name: 22nd International Conference on Distributed Computing and Artificial Intelligence
+  dates: "25–27.06.2025"
+  place_pl: online
+  place_en: online
 
-  
+- date: 2024-10-23
+  acronym: KKAPD 2024
+  name: XXIII Krajowa Konferencja Automatyzacji Procesów Dyskretnych
+  dates: "23–26.10.2024"
+  place_pl: Zakopane, Polska
+  place_en: Zakopane, Poland
+
+- date: 2024-08-26
+  acronym: ISD 2024
+  name: 32nd International Conference on Information Systems Development
+  dates: "26–28.08.2024"
+  place_pl: Gdańsk, Polska
+  place_en: Gdańsk, Poland
+
+- date: 2023-05-17
+  acronym: BSP 2023
+  name: "I Konferencja Naukowa: Bezzałogowe statki powietrzne. Nowa era transportu i bezpieczeństwa państwa"
+  dates: "17–19.05.2023"
+  place_pl: Tarnobrzeg, Polska
+  place_en: Tarnobrzeg, Poland
+
+- date: 2023-03-07
+  acronym: Automation 2023
+  name: "XXVII Konferencja Naukowo-Techniczna: Automatyzacja — Nowości i Perspektywy"
+  dates: "07–08.03.2023"
+  place_pl: Warszawa, Polska
+  place_en: Warsaw, Poland
+
+- date: 2022-05-26
+  acronym: Automation 2022
+  name: "XXVI Konferencja Naukowo-Techniczna: Automatyzacja — Nowości i Perspektywy"
+  dates: "26–27.05.2022"
+  place_pl: Warszawa, Polska
+  place_en: Warsaw, Poland
+
+- date: 2022-03-29
+  acronym: IMS 2022
+  name: 14th IFAC Workshop on Intelligent Manufacturing Systems
+  dates: "29–30.03.2022"
+  place_pl: online
+  place_en: online
+
+- date: 2021-10-07
+  acronym: DCAI 2021
+  name: 18th International Symposium on Distributed Computing and Artificial Intelligence
+  dates: "06–08.10.2021"
+  place_pl: hybrydowo
+  place_en: hybrid
+
+- date: 2021-07-11
+  acronym: FUZZ-IEEE 2021
+  name: IEEE International Conference on Fuzzy Systems
+  dates: "11–14.07.2021"
+  place_pl: online
+  place_en: online
+
+- date: 2020-11-30
+  acronym: ICCCI 2020
+  name: 12th International Conference on Computational Collective Intelligence
+  dates: "30.11–03.12.2020"
+  place_pl: online
+  place_en: online
+
+- date: 2020-10-15
+  acronym: KKSIMPN 2020
+  name: XVII Krajowa Konferencja Studentów i Młodych Pracowników Nauki
+  dates: "15–16.10.2020"
+  place_pl: Dąbki, Polska
+  place_en: Dąbki, Poland
+
+- date: 2020-10-07
+  acronym: DCAI 2020
+  name: 17th International Symposium on Distributed Computing and Artificial Intelligence
+  dates: "11–17.07.2020"
+  place_pl: online
+  place_en: online
+
+- date: 2020-07-11
+  acronym: IFAC-WC 2020
+  name: 21st IFAC World Congress
+  dates: "11–17.07.2020"
+  place_pl: online
+  place_en: online
+
+- date: 2019-05-22
+  acronym: KKSIMPN 2019
+  name: XVI Krajowa Konferencja Studentów i Młodych Pracowników Nauki
+  dates: "24–26.05.2019"
+  place_pl: Dąbki, Polska
+  place_en: Dąbki, Poland

@@ -1,0 +1,102 @@
+// Refined academic palette & custom components
+
+:root {
+  --global-theme-color: #1e40af;
+  --global-hover-color: #1d4ed8;
+  --global-code-bg-color: rgba(30, 64, 175, 0.05);
+}
+
+html[data-theme="dark"] {
+  --global-theme-color: #60a5fa;
+  --global-hover-color: #93c5fd;
+}
+
+// Subtle metrics strip on the home page
+.scholar-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1.5rem;
+  margin: 1.25rem 0 1.5rem 0;
+  padding: 0.85rem 1.15rem;
+  border-left: 3px solid var(--global-theme-color);
+  background-color: var(--global-code-bg-color);
+  border-radius: 0 6px 6px 0;
+
+  .metric-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+
+    .metric-value {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--global-theme-color);
+      line-height: 1;
+    }
+
+    .metric-label {
+      font-size: 0.88rem;
+      color: var(--global-text-color-light);
+    }
+  }
+
+  .metric-source {
+    margin-left: auto;
+    font-size: 0.76rem;
+    color: var(--global-text-color-light);
+  }
+}
+
+// OpenAlex citation pill on bibliography items
+.publications ol.bibliography li .badges .citation-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 4px;
+  border: 1px solid var(--global-divider-color);
+  color: var(--global-text-color-light);
+  background-color: var(--global-card-bg-color);
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    border-color: var(--global-theme-color);
+    color: var(--global-theme-color);
+  }
+}
+
+// Keep white text on custom-colored venue and talk badges in both light and dark mode
+.publications ol.bibliography li .abbr abbr {
+  &[style],
+  a,
+  div {
+    color: #ffffff !important;
+  }
+}
+
+// Talks timeline badges
+.talks-timeline {
+  .abbr abbr.talk-badge {
+    background-color: #1d4ed8;
+    color: #ffffff !important;
+    font-weight: 600;
+    padding: 0.35rem 0.4rem;
+    white-space: normal;
+    line-height: 1.2;
+  }
+
+  .talk-row {
+    align-items: baseline;
+  }
+}
+
+// Cleaner profile avatar framing
+.post article .profile img {
+  max-width: 220px;
+  margin-left: auto;
+  margin-right: auto;
+}

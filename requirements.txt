@@ -1,0 +1,7 @@
+# Python dependencies for helper scripts (markdown_generator/, scripts/, talkmap.py)
+pandas
+geopy
+getorg
+pybtex
+python-frontmatter
+PyYAML

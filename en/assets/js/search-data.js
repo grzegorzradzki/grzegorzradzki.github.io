@@ -63,6 +63,20 @@ ninja.data = [{
           window.open("https://www.linkedin.com/in/grzegorz-radzki-ph-d-3567a8167", "_blank");
         },
       },{
+        id: 'social-scopus',
+        title: 'Scopus',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.scopus.com/authid/detail.uri?authorId=57214119273", "_blank");
+        },
+      },{
+        id: 'social-email',
+        title: 'Send an email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%67%72%7A%65%67%6F%72%7A.%72%61%64%7A%6B%69[%61%74]%74%75.%6B%6F%73%7A%61%6C%69%6E.%70%6C", "_blank");
+        },
+      },{
           id: 'lang-pl',
           title: 'pl',
           section: 'Languages',

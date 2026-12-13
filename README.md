@@ -19,7 +19,7 @@ Dwujęzyczna strona akademicka (`PL` / `EN`) zbudowana w oparciu o **Jekyll** or
 
 ## Automatyczna aktualizacja publikacji
 
-Workflow [`.github/workflows/update-publications.yml`](.github/workflows/update-publications.yml) uruchamia się automatycznie 1. dnia każdego miesiąca rano (oraz ręcznie przez **Actions → Update publications → Run workflow**):
+Workflow [`.github/workflows/update-publications.yml`](.github/workflows/update-publications.yml) uruchamia się automatycznie w każdy poniedziałek rano (oraz ręcznie przez **Actions → Update publications → Run workflow**):
 
 1. Pobiera listę prac, recenzji i usług z publicznego API **ORCID** (`0000-0002-0688-1764`) oraz **OpenAlex**.
 2. Pobiera i normalizuje rekordy BibTeX oraz nazwy czasopism (po ISSN dla recenzji) z **Crossref**.

@@ -178,6 +178,7 @@ service:
   conferences_heading: Conferences
   verified_orcid: Verified on ORCID
   summary_roles: conference roles
+  summary_total_reviews: completed reviews
   summary_verified_reviews: verified reviews (ORCID)
   summary_venues: journals & conferences reviewed
 talks:

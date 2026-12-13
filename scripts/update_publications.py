@@ -686,12 +686,14 @@ def build_service_data(
         )
     )
 
+    total_reviews = sum(int(r.get("count") or 0) for r in merged_reviews)
     verified_reviews = sum(int(r.get("count") or 0) for r in merged_reviews if r.get("verified"))
     journal_venues = sum(1 for r in merged_reviews if r.get("kind") == "journal")
     conference_venues = sum(1 for r in merged_reviews if r.get("kind") == "conference")
 
     service_data = {
         "summary": {
+            "total_reviews": total_reviews,
             "verified_reviews": verified_reviews,
             "journal_venues": journal_venues,
             "conference_venues": conference_venues,
@@ -877,6 +879,7 @@ def main() -> int:
         f"Collected {len(entries)} publications | "
         f"citations={new_metrics['cited_by_count']} | h-index={new_metrics['h_index']} | "
         f"roles={srv_summary['conference_roles']} | "
+        f"total_reviews={srv_summary['total_reviews']} | "
         f"verified_reviews={srv_summary['verified_reviews']}"
     )
     if args.dry_run:

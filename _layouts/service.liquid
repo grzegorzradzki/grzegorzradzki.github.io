@@ -13,10 +13,10 @@ layout: page
       <span class="metric-value">{{ srv.summary.conference_roles }}</span>
       <span class="metric-label">{{ s_txt.summary_roles }}</span>
     </div>
-    {% if srv.summary.verified_reviews > 0 %}
+    {% if srv.summary.total_reviews > 0 %}
       <div class="metric-item">
-        <span class="metric-value">{{ srv.summary.verified_reviews }}</span>
-        <span class="metric-label">{{ s_txt.summary_verified_reviews }}</span>
+        <span class="metric-value">{{ srv.summary.total_reviews }}</span>
+        <span class="metric-label">{{ s_txt.summary_total_reviews }}</span>
       </div>
     {% endif %}
     <div class="metric-item">

@@ -36,6 +36,7 @@ manual_reviews:
     acronym: GCMM 2026
     kind: conference
     years: [2026]
+    count: 4
     role_pl: Recenzent zewnętrzny (EasyChair)
     role_en: External Reviewer (EasyChair)
     source: EasyChair
@@ -44,6 +45,16 @@ manual_reviews:
     acronym: ICCCI 2026
     kind: conference
     years: [2026]
+    count: 2
     role_pl: Recenzent zewnętrzny (EasyChair)
     role_en: External Reviewer (EasyChair)
+    source: EasyChair
+
+  - venue: 23rd International Conference on Distributed Computing and Artificial Intelligence (DCAI)
+    acronym: DCAI 2026
+    kind: conference
+    years: [2026]
+    count: 2
+    role_pl: Recenzent Komitetu Programowego (EasyChair)
+    role_en: Program Committee Reviewer (EasyChair)
     source: EasyChair

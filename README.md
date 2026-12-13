@@ -8,7 +8,10 @@ Dwujęzyczna strona akademicka (`PL` / `EN`) zbudowana w oparciu o **Jekyll** or
   - `about.md` — biogram, afiliacje, pasek wskaźników bibliometrycznych, wybrane publikacje
   - `publications.md` — pełna lista publikacji z wyszukiwarką
   - `talks.md` — wystąpienia konferencyjne
+  - `service.md` — role w komitetach konferencyjnych i recenzje naukowe
 - `_data/talks.yml` — lista wystąpień konferencyjnych (edytowana ręcznie)
+- `_data/service_overrides.yml` — role konferencyjne i recenzje spoza ORCID (np. EasyChair)
+- `_data/service.yml` — automatycznie łączona lista ról i recenzji (ORCID + Crossref + `service_overrides.yml`)
 - `_data/socials.yml` — linki do profili (ORCID, Google Scholar, ResearchGate, LinkedIn)
 - `_bibliography/papers.bib` — automatycznie generowana baza BibTeX
 - `_bibliography/overrides.yml` — ręczne korekty publikacji (np. `selected: "true"`, dodatkowe DOI, ukrycie pozycji)
@@ -18,11 +21,11 @@ Dwujęzyczna strona akademicka (`PL` / `EN`) zbudowana w oparciu o **Jekyll** or
 
 Workflow [`.github/workflows/update-publications.yml`](.github/workflows/update-publications.yml) uruchamia się automatycznie 1. dnia każdego miesiąca rano (oraz ręcznie przez **Actions → Update publications → Run workflow**):
 
-1. Pobiera listę prac z publicznego API **ORCID** (`0000-0002-0688-1764`) oraz **OpenAlex**.
-2. Pobiera i normalizuje rekordy BibTeX z **Crossref** (`doi.org`).
+1. Pobiera listę prac, recenzji i usług z publicznego API **ORCID** (`0000-0002-0688-1764`) oraz **OpenAlex**.
+2. Pobiera i normalizuje rekordy BibTeX oraz nazwy czasopism (po ISSN dla recenzji) z **Crossref**.
 3. Uzupełnia liczby cytowań, abstrakty oraz wskaźnik `h-index` z **OpenAlex**.
-4. Nakłada ustawienia z `_bibliography/overrides.yml`.
-5. Jeśli pojawiły się zmiany, commituje `_bibliography/papers.bib` i `_data/metrics.yml`, po czym automatycznie przebudowuje i wdraża stronę na gałąź `gh-pages`.
+4. Nakłada ustawienia z `_bibliography/overrides.yml` oraz `_data/service_overrides.yml`.
+5. Jeśli pojawiły się zmiany, commituje `_bibliography/papers.bib`, `_data/metrics.yml` i `_data/service.yml`, po czym automatycznie przebudowuje i wdraża stronę na gałąź `gh-pages`.
 
 *(Opcjonalnie)* Jeśli w przyszłości dodasz w **Settings → Secrets and variables → Actions** sekrety `SCOPUS_API_KEY` oraz `SCOPUS_INSTTOKEN`, skrypt automatycznie pobierze również cytowania ze Scopusa.
 

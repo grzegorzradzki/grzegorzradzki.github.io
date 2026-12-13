@@ -170,6 +170,16 @@ titles:
   about: o mnie
   publications: publikacje
   talks: konferencje
+  service: działalność
+service:
+  roles_heading: Role przy konferencjach i w komitetach
+  reviews_heading: Recenzje naukowe
+  journals_heading: Czasopisma
+  conferences_heading: Konferencje
+  verified_orcid: Zweryfikowane w ORCID
+  summary_roles: ról konferencyjnych
+  summary_verified_reviews: zweryfikowanych recenzji (ORCID)
+  summary_venues: recenzowanych czasopism i konferencji
 talks:
   description: wystąpienia konferencyjne w odwrotnej kolejności chronologicznej
 publications:

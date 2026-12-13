@@ -294,7 +294,9 @@
             {% if site.active_lang == 'pl' %}
               {% if c_num == 1 %}
                 {% assign cite_word = 'cytowanie' %}
-              {% elsif c_mod10 >= 2 and c_mod10 <= 4 and (c_mod100 < 12 or c_mod100 > 14) %}
+              {% elsif c_mod100 >= 12 and c_mod100 <= 14 %}
+                {% assign cite_word = 'cytowań' %}
+              {% elsif c_mod10 >= 2 and c_mod10 <= 4 %}
                 {% assign cite_word = 'cytowania' %}
               {% else %}
                 {% assign cite_word = 'cytowań' %}

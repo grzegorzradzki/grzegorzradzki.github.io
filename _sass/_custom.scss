@@ -183,3 +183,188 @@ html[data-theme="dark"] .publications ol.bibliography li .links a.award.btn {
     color: #1c1c1d !important;
   }
 }
+
+// Service page (conference roles & peer reviews)
+.service-section {
+  margin-top: 1.75rem;
+
+  h2 {
+    margin-bottom: 1rem;
+  }
+
+  .service-subheading {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--global-text-color-light);
+    margin: 1.25rem 0 0.75rem 0;
+  }
+}
+
+.service-list {
+  .bibliography h3.bibliography,
+  h3.bibliography {
+    color: var(--global-divider-color);
+    border-top: 1px solid var(--global-divider-color);
+    padding-top: 1rem;
+    margin-top: 1.5rem;
+    margin-bottom: -1.5rem;
+    text-align: right;
+    font-size: 1.4rem;
+    font-weight: 300;
+  }
+
+  ol.bibliography li .abbr abbr.service-badge {
+    color: #ffffff !important;
+    font-weight: 600;
+    padding: 0.35rem 0.4rem;
+    white-space: normal;
+    line-height: 1.2;
+
+    &.role-chair {
+      background-color: #0f766e;
+    }
+
+    &.role-pc {
+      background-color: #1e40af;
+    }
+
+    &.role-org {
+      background-color: #6d28d9;
+    }
+  }
+
+  .service-role-line {
+    margin-bottom: 0.3rem;
+  }
+
+  .service-role-pill {
+    display: inline-block;
+    padding: 0.14rem 0.55rem;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+
+    &.role-chair {
+      background-color: rgba(15, 118, 110, 0.12);
+      color: #0f766e;
+      border: 1px solid rgba(15, 118, 110, 0.32);
+    }
+
+    &.role-pc {
+      background-color: rgba(30, 64, 175, 0.12);
+      color: #1e40af;
+      border: 1px solid rgba(30, 64, 175, 0.32);
+    }
+
+    &.role-org {
+      background-color: rgba(109, 40, 217, 0.12);
+      color: #6d28d9;
+      border: 1px solid rgba(109, 40, 217, 0.32);
+    }
+  }
+
+  .service-detail {
+    font-size: 0.9rem;
+    color: var(--global-text-color-light);
+    margin-top: 0.15rem;
+  }
+}
+
+html[data-theme="dark"] .service-list .service-role-pill {
+  &.role-chair {
+    background-color: rgba(45, 212, 191, 0.14);
+    color: #5eead4;
+    border-color: rgba(45, 212, 191, 0.35);
+  }
+
+  &.role-pc {
+    background-color: rgba(96, 165, 250, 0.14);
+    color: #93c5fd;
+    border-color: rgba(96, 165, 250, 0.35);
+  }
+
+  &.role-org {
+    background-color: rgba(196, 181, 253, 0.14);
+    color: #c4b5fd;
+    border-color: rgba(196, 181, 253, 0.35);
+  }
+}
+
+.service-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.service-card {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--global-divider-color);
+  background-color: var(--global-card-bg-color);
+
+  .service-card-title {
+    font-weight: 600;
+    font-size: 0.98rem;
+  }
+
+  .service-card-meta {
+    font-size: 0.86rem;
+    color: var(--global-text-color-light);
+    margin-top: 0.15rem;
+  }
+
+  .service-card-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+}
+
+.review-count-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid var(--global-divider-color);
+  color: var(--global-text-color);
+  background-color: var(--global-code-bg-color);
+}
+
+.orcid-verified-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 4px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-decoration: none;
+  background-color: rgba(21, 128, 61, 0.12);
+  color: #15803d;
+  border: 1px solid rgba(21, 128, 61, 0.32);
+  transition: opacity 0.15s ease;
+
+  &:hover {
+    opacity: 0.85;
+    color: #15803d;
+    text-decoration: none;
+  }
+}
+
+html[data-theme="dark"] .orcid-verified-pill {
+  background-color: rgba(74, 222, 128, 0.14);
+  color: #4ade80;
+  border-color: rgba(74, 222, 128, 0.35);
+
+  &:hover {
+    color: #4ade80;
+  }
+}

@@ -170,6 +170,16 @@ titles:
   about: about
   publications: publications
   talks: talks
+  service: service
+service:
+  roles_heading: Conference & committee roles
+  reviews_heading: Peer review activity
+  journals_heading: Journals
+  conferences_heading: Conferences
+  verified_orcid: Verified on ORCID
+  summary_roles: conference roles
+  summary_verified_reviews: verified reviews (ORCID)
+  summary_venues: journals & conferences reviewed
 talks:
   description: conference presentations in reverse chronological order
 publications:

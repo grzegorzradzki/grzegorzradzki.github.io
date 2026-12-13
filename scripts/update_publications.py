@@ -39,6 +39,8 @@ ROOT = Path(__file__).resolve().parents[1]
 BIB_PATH = ROOT / "_bibliography" / "papers.bib"
 OVERRIDES_PATH = ROOT / "_bibliography" / "overrides.yml"
 METRICS_PATH = ROOT / "_data" / "metrics.yml"
+SERVICE_OVERRIDES_PATH = ROOT / "_data" / "service_overrides.yml"
+SERVICE_PATH = ROOT / "_data" / "service.yml"
 
 MONTH_MAP = {
     "1": "Jan", "01": "Jan", "jan": "Jan", "january": "Jan",
@@ -463,6 +465,248 @@ def format_bib_entry(entry: dict[str, str]) -> str:
     return "\n".join(lines)
 
 
+def load_existing_service() -> dict[str, Any]:
+    if not SERVICE_PATH.exists():
+        return {}
+    data = yaml.safe_load(SERVICE_PATH.read_text(encoding="utf-8"))
+    return data if isinstance(data, dict) else {}
+
+
+def _norm_issn(raw: str | None) -> str:
+    if not raw:
+        return ""
+    s = re.sub(r"^issn:\s*", "", str(raw).strip(), flags=re.I)
+    return s.upper()
+
+
+def resolve_issn_metadata(
+    session: requests.Session, issn: str, cache: dict[str, dict[str, str]]
+) -> dict[str, str]:
+    issn_clean = _norm_issn(issn)
+    if not issn_clean:
+        return {"venue": "", "publisher": ""}
+    if issn_clean in cache:
+        return cache[issn_clean]
+    try:
+        resp = get_json(session, f"https://api.crossref.org/journals/{issn_clean}")
+        msg = resp.get("message") or {}
+        meta = {
+            "venue": clean_single_line(msg.get("title") or ""),
+            "publisher": clean_single_line(msg.get("publisher") or ""),
+        }
+    except Exception:
+        meta = {"venue": "", "publisher": ""}
+    cache[issn_clean] = meta
+    return meta
+
+
+def fetch_orcid_peer_reviews(
+    session: requests.Session, issn_cache: dict[str, dict[str, str]]
+) -> list[dict[str, Any]]:
+    data = get_json(session, f"https://pub.orcid.org/v3.0/{ORCID_ID}/peer-reviews")
+    reviews: list[dict[str, Any]] = []
+    for group in data.get("group", []):
+        issn = ""
+        for eid in (group.get("external-ids") or {}).get("external-id") or []:
+            val = str(eid.get("external-id-value") or "")
+            etype = str(eid.get("external-id-type") or "").lower()
+            if val.lower().startswith("issn:") or etype == "peer-review":
+                candidate = _norm_issn(val)
+                if re.match(r"^\d{4}-\d{3}[\dX]$", candidate):
+                    issn = candidate
+                    break
+
+        years: set[int] = set()
+        count = 0
+        fallback_org = ""
+        for sg in group.get("peer-review-group") or []:
+            for s in sg.get("peer-review-summary") or []:
+                count += 1
+                yr_val = ((s.get("completion-date") or {}).get("year") or {}).get("value")
+                if yr_val and str(yr_val).isdigit():
+                    years.add(int(yr_val))
+                if not issn:
+                    rg_id = _norm_issn(s.get("review-group-id"))
+                    if re.match(r"^\d{4}-\d{3}[\dX]$", rg_id):
+                        issn = rg_id
+                if not fallback_org:
+                    fallback_org = ((s.get("convening-organization") or {}).get("name") or "").strip()
+
+        if count == 0:
+            continue
+
+        meta = resolve_issn_metadata(session, issn, issn_cache) if issn else {"venue": "", "publisher": ""}
+        venue = meta.get("venue") or (f"ISSN {issn}" if issn else fallback_org or "Peer Review")
+        publisher = meta.get("publisher") or fallback_org
+        entry: dict[str, Any] = {
+            "venue": venue,
+            "kind": "journal",
+            "years": sorted(years),
+            "count": count,
+            "source": "ORCID",
+            "verified": True,
+        }
+        if publisher:
+            entry["publisher"] = publisher
+        if issn:
+            entry["issn"] = issn
+        reviews.append(entry)
+    return reviews
+
+
+def fetch_orcid_services(session: requests.Session) -> list[dict[str, Any]]:
+    data = get_json(session, f"https://pub.orcid.org/v3.0/{ORCID_ID}/services")
+    roles: list[dict[str, Any]] = []
+    for group in data.get("affiliation-group", []):
+        for s in group.get("summaries") or []:
+            inner = s.get("service-summary") if isinstance(s, dict) else None
+            if not inner and isinstance(s, dict) and s:
+                inner = next(iter(s.values()))
+            if not isinstance(inner, dict):
+                continue
+            org = inner.get("organization") or {}
+            conf = (org.get("name") or "").strip()
+            role_title = (inner.get("role-title") or "").strip()
+            yr_val = ((inner.get("start-date") or {}).get("year") or {}).get("value")
+            if not conf or not yr_val or not str(yr_val).isdigit():
+                continue
+            addr = org.get("address") or {}
+            place_parts = [p for p in (addr.get("city"), addr.get("country")) if p]
+            place = ", ".join(place_parts)
+            role_lower = role_title.lower()
+            if "chair" in role_lower:
+                role_type = "chair"
+            elif "program" in role_lower or "pc" in role_lower.split():
+                role_type = "pc"
+            else:
+                role_type = "org"
+            item: dict[str, Any] = {
+                "year": int(yr_val),
+                "acronym": conf if len(conf) <= 18 else conf.split()[0],
+                "conference": conf,
+                "role_type": role_type,
+                "role_pl": role_title or "Członek komitetu",
+                "role_en": role_title or "Committee Member",
+                "source": "ORCID",
+            }
+            if place:
+                item["place_pl"] = place
+                item["place_en"] = place
+            roles.append(item)
+    return roles
+
+
+def build_service_data(
+    session: requests.Session, allow_shrink: bool = False
+) -> tuple[dict[str, Any], str]:
+    overrides = (
+        yaml.safe_load(SERVICE_OVERRIDES_PATH.read_text(encoding="utf-8"))
+        if SERVICE_OVERRIDES_PATH.exists()
+        else {}
+    ) or {}
+    existing = load_existing_service()
+    prev_reviews = [r for r in (existing.get("reviews") or []) if isinstance(r, dict)]
+    prev_roles = [r for r in (existing.get("conference_roles") or []) if isinstance(r, dict)]
+
+    issn_cache: dict[str, dict[str, str]] = {}
+    for r in prev_reviews:
+        issn = _norm_issn(r.get("issn"))
+        if issn and r.get("venue") and not str(r.get("venue")).startswith("ISSN "):
+            issn_cache[issn] = {
+                "venue": str(r.get("venue") or ""),
+                "publisher": str(r.get("publisher") or ""),
+            }
+
+    prev_orcid_reviews = [r for r in prev_reviews if r.get("source") == "ORCID"]
+    try:
+        orcid_reviews = fetch_orcid_peer_reviews(session, issn_cache)
+        if prev_orcid_reviews and not orcid_reviews and not allow_shrink:
+            print(
+                "[WARN] ORCID /peer-reviews returned 0 items; keeping cached ORCID reviews.",
+                file=sys.stderr,
+            )
+            orcid_reviews = prev_orcid_reviews
+    except requests.RequestException as exc:
+        print(f"[WARN] ORCID /peer-reviews fetch failed ({exc}); keeping cached ORCID reviews.", file=sys.stderr)
+        orcid_reviews = prev_orcid_reviews
+
+    prev_orcid_roles = [r for r in prev_roles if r.get("source") == "ORCID"]
+    try:
+        orcid_services = fetch_orcid_services(session)
+    except requests.RequestException as exc:
+        print(f"[WARN] ORCID /services fetch failed ({exc}); keeping cached ORCID services.", file=sys.stderr)
+        orcid_services = prev_orcid_roles
+
+    # Merge conference roles: manual overrides first, then ORCID services
+    merged_roles: list[dict[str, Any]] = []
+    seen_roles: set[tuple[int, str, str]] = set()
+    for role in list(overrides.get("conference_roles") or []) + orcid_services:
+        if not isinstance(role, dict):
+            continue
+        yr = int(role.get("year") or 0)
+        key = (
+            yr,
+            norm_title_key(str(role.get("conference") or "")),
+            norm_title_key(str(role.get("role_en") or role.get("role_pl") or "")),
+        )
+        if key in seen_roles:
+            continue
+        seen_roles.add(key)
+        merged_roles.append(dict(role))
+    merged_roles.sort(key=lambda r: (int(r.get("year") or 0), str(r.get("conference") or "").lower()), reverse=True)
+
+    # Merge reviews: ORCID verified journal reviews first, then manual reviews (e.g. EasyChair)
+    merged_reviews: list[dict[str, Any]] = []
+    seen_reviews: dict[tuple[str, str], dict[str, Any]] = {}
+    for rev in orcid_reviews + list(overrides.get("manual_reviews") or []):
+        if not isinstance(rev, dict):
+            continue
+        kind = str(rev.get("kind") or "journal").lower()
+        venue = str(rev.get("venue") or "").strip()
+        if not venue:
+            continue
+        rkey = (kind, norm_title_key(venue))
+        years_clean = sorted({int(y) for y in (rev.get("years") or []) if str(y).isdigit()})
+        if rkey in seen_reviews:
+            existing_rev = seen_reviews[rkey]
+            existing_rev["years"] = sorted(set(existing_rev.get("years") or []) | set(years_clean))
+            continue
+        item = dict(rev)
+        item["kind"] = kind
+        item["years"] = years_clean
+        seen_reviews[rkey] = item
+        merged_reviews.append(item)
+
+    merged_reviews.sort(
+        key=lambda r: (
+            0 if r.get("kind") == "journal" else 1,
+            -(max(r.get("years") or [0])),
+            -(int(r.get("count") or 0)),
+            str(r.get("venue") or "").lower(),
+        )
+    )
+
+    verified_reviews = sum(int(r.get("count") or 0) for r in merged_reviews if r.get("verified"))
+    journal_venues = sum(1 for r in merged_reviews if r.get("kind") == "journal")
+    conference_venues = sum(1 for r in merged_reviews if r.get("kind") == "conference")
+
+    service_data = {
+        "summary": {
+            "verified_reviews": verified_reviews,
+            "journal_venues": journal_venues,
+            "conference_venues": conference_venues,
+            "conference_roles": len(merged_roles),
+        },
+        "conference_roles": merged_roles,
+        "reviews": merged_reviews,
+    }
+    service_content = (
+        "# Auto-generated by scripts/update_publications.py from ORCID + Crossref + _data/service_overrides.yml.\n"
+        + yaml.safe_dump(service_data, sort_keys=False, allow_unicode=True)
+    )
+    return service_data, service_content
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--dry-run", action="store_true", help="Print summary without writing files")
@@ -626,15 +870,21 @@ def main() -> int:
         + yaml.safe_dump(new_metrics, sort_keys=False, allow_unicode=True)
     )
 
+    service_data, service_content = build_service_data(session, allow_shrink=args.allow_shrink)
+    srv_summary = service_data["summary"]
+
     print(
         f"Collected {len(entries)} publications | "
-        f"citations={new_metrics['cited_by_count']} | h-index={new_metrics['h_index']}"
+        f"citations={new_metrics['cited_by_count']} | h-index={new_metrics['h_index']} | "
+        f"roles={srv_summary['conference_roles']} | "
+        f"verified_reviews={srv_summary['verified_reviews']}"
     )
     if args.dry_run:
         return 0
 
     BIB_PATH.write_text(bib_content, encoding="utf-8")
     METRICS_PATH.write_text(metrics_content, encoding="utf-8")
+    SERVICE_PATH.write_text(service_content, encoding="utf-8")
     return 0
 
 

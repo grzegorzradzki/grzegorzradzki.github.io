@@ -1,0 +1,60 @@
+{% assign rev = include.review %}
+{% assign s_txt = site.data[site.active_lang].strings.service %}
+<div class="service-card">
+  <div class="service-card-main">
+    <div class="service-card-title">{{ rev.venue }}</div>
+    <div class="service-card-meta">
+      {% if rev.kind == 'journal' %}
+        {% if rev.publisher %}{{ rev.publisher }}{% endif %}
+      {% else %}
+        {% if site.active_lang == 'pl' %}{{ rev.role_pl }}{% else %}{{ rev.role_en }}{% endif %}
+      {% endif %}
+      {% if rev.years and rev.years.size > 0 %}
+        {% if rev.kind != 'journal' or rev.publisher %} &middot; {% endif %}
+        <i class="ti ti-calendar-event"></i>
+        {% if rev.years.size > 1 %}
+          {{ rev.years.first }}&ndash;{{ rev.years.last }}
+        {% else %}
+          {{ rev.years.first }}
+        {% endif %}
+      {% endif %}
+    </div>
+  </div>
+  <div class="service-card-badges">
+    {% if rev.count %}
+      {% assign r_num = rev.count | plus: 0 %}
+      {% assign r_mod10 = r_num | modulo: 10 %}
+      {% assign r_mod100 = r_num | modulo: 100 %}
+      {% if site.active_lang == 'pl' %}
+        {% if r_num == 1 %}
+          {% assign rev_word = 'recenzja' %}
+        {% elsif r_mod100 >= 12 and r_mod100 <= 14 %}
+          {% assign rev_word = 'recenzji' %}
+        {% elsif r_mod10 >= 2 and r_mod10 <= 4 %}
+          {% assign rev_word = 'recenzje' %}
+        {% else %}
+          {% assign rev_word = 'recenzji' %}
+        {% endif %}
+      {% else %}
+        {% if r_num == 1 %}
+          {% assign rev_word = 'review' %}
+        {% else %}
+          {% assign rev_word = 'reviews' %}
+        {% endif %}
+      {% endif %}
+      <span class="review-count-pill">{{ r_num }} {{ rev_word }}</span>
+    {% elsif rev.source %}
+      <span class="review-count-pill">{{ rev.source }}</span>
+    {% endif %}
+    {% if rev.verified %}
+      <a
+        class="orcid-verified-pill"
+        href="https://orcid.org/{{ site.data.socials.orcid_id }}"
+        title="{{ s_txt.verified_orcid }}"
+        aria-label="{{ s_txt.verified_orcid }}"
+      >
+        <i class="ai ai-orcid"></i> {{ s_txt.verified_orcid }}
+      </a>
+    {% endif %}
+  </div>
+</div>

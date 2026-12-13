@@ -1,0 +1,49 @@
+# Manual conference roles and peer reviews not synced via ORCID (e.g. EasyChair).
+# Merged automatically with ORCID `/peer-reviews` and `/services` by scripts/update_publications.py.
+
+conference_roles:
+  - year: 2026
+    acronym: GCMM 2026
+    conference: 20th Global Congress on Manufacturing and Management
+    role_type: chair
+    role_pl: Przewodniczący sesji specjalnej (Track Chair)
+    role_en: Track Chair
+    detail: "SS14: Intelligent Methods and Tools Supporting Decision Making in Smart and Sustainable Production"
+    place_pl: Wrocław, Polska
+    place_en: Wrocław, Poland
+
+  - year: 2026
+    acronym: DCAI 2026
+    conference: 23rd International Conference on Distributed Computing and Artificial Intelligence
+    role_type: pc
+    role_pl: Członek Komitetu Programowego (PC Member)
+    role_en: Program Committee (PC) Member
+    detail: "Special Session on AI-driven methods for Multimodal Networks and Processes Modeling (AIMPM 2026)"
+    place_pl: Neapol, Włochy
+    place_en: Naples, Italy
+
+  - year: 2025
+    acronym: IMS 2025
+    conference: 15th IFAC Workshop on Intelligent Manufacturing Systems
+    role_type: org
+    role_pl: Członek Krajowego Komitetu Organizacyjnego (NOC)
+    role_en: National Organizing Committee (NOC) Member
+    place_pl: Koszalin, Polska
+    place_en: Koszalin, Poland
+
+manual_reviews:
+  - venue: 20th Global Congress on Manufacturing and Management (GCMM)
+    acronym: GCMM 2026
+    kind: conference
+    years: [2026]
+    role_pl: Recenzent zewnętrzny (EasyChair)
+    role_en: External Reviewer (EasyChair)
+    source: EasyChair
+
+  - venue: 18th International Conference on Computational Collective Intelligence (ICCCI)
+    acronym: ICCCI 2026
+    kind: conference
+    years: [2026]
+    role_pl: Recenzent zewnętrzny (EasyChair)
+    role_en: External Reviewer (EasyChair)
+    source: EasyChair

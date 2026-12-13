@@ -34,6 +34,13 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/en/talks/";
           },
+        },{id: "nav-service",
+          title: "service",
+          description: "conference committee roles and peer review activity (synced with ORCID).",
+          section: "Navigation menu",
+          handler: () => {
+            window.location.href = "/en/service/";
+          },
         },{
         id: 'social-orcid',
         title: 'ORCID',

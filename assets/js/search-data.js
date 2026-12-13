@@ -34,6 +34,13 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/talks/";
           },
+        },{id: "nav-działalność",
+          title: "działalność",
+          description: "role w komitetach konferencyjnych oraz działalność recenzencka (synchronizowana z ORCID).",
+          section: "Menu nawigacji",
+          handler: () => {
+            window.location.href = "/service/";
+          },
         },{
         id: 'social-orcid',
         title: 'ORCID',

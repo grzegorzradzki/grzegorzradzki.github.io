@@ -33,6 +33,9 @@ Workflow [`.github/workflows/update-publications.yml`](.github/workflows/update-
 
 ```bash
 .venv/bin/python scripts/update_publications.py
+
+# Import raportu aktywności z IFAC PaperPlaza (ActRpt-*.rtf):
+.venv/bin/python scripts/update_publications.py --import-paperplaza ActRpt.rtf
 ```
 
 ## Budowanie i podgląd lokalny

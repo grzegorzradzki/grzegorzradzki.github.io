@@ -52,3 +52,11 @@ manual_entries:
     month: "Nov"
     award_name: "Best Paper Award"
     award: "Best Paper Award — International Conference on Supply Chain and Logistics Engineering (SCaLE 2026), University of Moratuwa, Sri Lanka."
+
+  - ENTRYTYPE: inproceedings
+    abbr: IFAC
+    title: "Enhancing the Feasibility of Service Missions under Travel Time Uncertainty"
+    author: "Radzki, Grzegorz and Bocewicz, Grzegorz and Jasiulewicz-Kaczmarek, Małgorzata and Nielsen, Izabela and Banaszak, Zbigniew"
+    booktitle: "23rd IFAC World Congress (IFAC WC 2026)"
+    year: "2026"
+    month: "Aug"

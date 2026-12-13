@@ -639,7 +639,7 @@ def build_service_data(
 
     # Merge conference roles: manual overrides first, then ORCID services
     merged_roles: list[dict[str, Any]] = []
-    seen_roles: set[tuple[int, str, str]] = set()
+    seen_roles: set[tuple[int, str, str, str]] = set()
     for role in list(overrides.get("conference_roles") or []) + orcid_services:
         if not isinstance(role, dict):
             continue
@@ -648,12 +648,20 @@ def build_service_data(
             yr,
             norm_title_key(str(role.get("conference") or "")),
             norm_title_key(str(role.get("role_en") or role.get("role_pl") or "")),
+            norm_title_key(str(role.get("detail") or "")),
         )
         if key in seen_roles:
             continue
         seen_roles.add(key)
         merged_roles.append(dict(role))
-    merged_roles.sort(key=lambda r: (int(r.get("year") or 0), str(r.get("conference") or "").lower()), reverse=True)
+    merged_roles.sort(
+        key=lambda r: (
+            int(r.get("year") or 0),
+            str(r.get("conference") or "").lower(),
+            str(r.get("role_en") or "").lower(),
+        ),
+        reverse=True,
+    )
 
     # Merge reviews: ORCID verified journal reviews first, then manual reviews (e.g. EasyChair)
     merged_reviews: list[dict[str, Any]] = []
@@ -709,12 +717,243 @@ def build_service_data(
     return service_data, service_content
 
 
+def rtf_to_lines(path: Path) -> list[str]:
+    raw = path.read_text(encoding="latin-1", errors="replace")
+    text = re.sub(
+        r"\\'([0-9a-fA-F]{2})",
+        lambda m: bytes.fromhex(m.group(1)).decode("cp1250", errors="replace"),
+        raw,
+    )
+    text = re.sub(r"\\par\b|\\line\b", "\n", text)
+    text = re.sub(r"\\tab\b", "\t", text)
+    text = re.sub(r"\{\\\*[^{}]*\}", "", text)
+    text = re.sub(r"\\[a-zA-Z]+-?\d* ?", "", text)
+    text = text.replace("{", "").replace("}", "")
+    return [ln.strip() for ln in text.splitlines() if ln.strip()]
+
+
+def parse_paperplaza_rtf(path: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    lines = rtf_to_lines(path)
+    section_re = re.compile(
+        r"^(.+?)\s+(Submissions|Reviews Submitted|Sessions \(Co-\)Chaired)\b"
+    )
+    conf_meta: dict[str, dict[str, Any]] = {}
+    parsed_roles: list[dict[str, Any]] = []
+    parsed_reviews: list[dict[str, Any]] = []
+
+    i = 0
+    while i < len(lines):
+        m = section_re.match(lines[i])
+        if not m:
+            i += 1
+            continue
+
+        acronym = m.group(1).strip()
+        kind = m.group(2)
+
+        if i >= 4 and acronym not in conf_meta:
+            maybe_acro, maybe_name, maybe_date, maybe_place = lines[i - 4 : i]
+            yr_match = re.search(r"\b(19\d{2}|20\d{2})\b", maybe_date)
+            if maybe_acro == acronym and yr_match:
+                conf_meta[acronym] = {
+                    "conference": maybe_name,
+                    "year": int(yr_match.group(1)),
+                    "place": maybe_place,
+                }
+
+        meta = conf_meta.get(acronym) or {
+            "conference": acronym,
+            "year": int(re.search(r"\b(19\d{2}|20\d{2})\b", acronym).group(1))
+            if re.search(r"\b(19\d{2}|20\d{2})\b", acronym)
+            else 0,
+            "place": "",
+        }
+        conf_name = meta["conference"]
+        year = meta["year"]
+        place = meta["place"]
+
+        # Advance to the end of this section (next section heading or next conference header)
+        j = i + 1
+        end = len(lines)
+        for k in range(j, len(lines)):
+            if section_re.match(lines[k]):
+                end = k
+                if k >= j + 4:
+                    yr_m = re.search(r"\b(19\d{2}|20\d{2})\b", lines[k - 2])
+                    if lines[k].startswith(lines[k - 4]) and yr_m:
+                        end = k - 4
+                break
+
+        if kind == "Reviews Submitted":
+            try:
+                start_rows = lines.index("Date submitted", j, end) + 1
+            except ValueError:
+                start_rows = j
+            count = 0
+            expected_idx = 1
+            pos = start_rows
+            while pos + 5 < end:
+                if (
+                    lines[pos] == str(expected_idx)
+                    and lines[pos + 1].isdigit()
+                    and lines[pos + 2].isdigit()
+                ):
+                    count += 1
+                    expected_idx += 1
+                    pos += 6
+                else:
+                    pos += 1
+            if count > 0 and year:
+                prefix = acronym.split()[0]
+                venue = f"{conf_name} ({prefix})" if prefix not in conf_name else conf_name
+                parsed_reviews.append(
+                    {
+                        "venue": venue,
+                        "acronym": acronym,
+                        "kind": "conference",
+                        "years": [year],
+                        "count": count,
+                        "role_pl": "Recenzent (IFAC PaperPlaza)",
+                        "role_en": "Reviewer (IFAC PaperPlaza)",
+                        "source": "IFAC PaperPlaza",
+                    }
+                )
+
+        elif kind == "Sessions (Co-)Chaired":
+            try:
+                start_rows = lines.index("Time", j, end) + 1
+            except ValueError:
+                start_rows = j
+            expected_idx = 1
+            pos = start_rows
+            while pos + 5 < end:
+                if lines[pos] == str(expected_idx) and lines[pos + 1] in ("Chair", "Co-Chair"):
+                    activity = lines[pos + 1]
+                    session_id = lines[pos + 2]
+                    session_title = lines[pos + 3]
+                    is_co = activity == "Co-Chair"
+                    role_item: dict[str, Any] = {
+                        "year": year,
+                        "acronym": acronym,
+                        "conference": conf_name,
+                        "role_type": "chair",
+                        "role_pl": "Współprzewodniczący sesji (Session Co-Chair)" if is_co else "Przewodniczący sesji (Session Chair)",
+                        "role_en": "Session Co-Chair" if is_co else "Session Chair",
+                        "detail": f"{session_title} ({session_id})",
+                        "source": "IFAC PaperPlaza",
+                    }
+                    if place:
+                        role_item["place_pl"] = re.sub(r"\bPoland\b", "Polska", place)
+                        role_item["place_en"] = place
+                    parsed_roles.append(role_item)
+                    expected_idx += 1
+                    pos += 6
+                else:
+                    pos += 1
+
+        i = end if end > i else i + 1
+
+    return parsed_roles, parsed_reviews
+
+
+def merge_paperplaza_into_overrides(rtf_path: Path) -> tuple[int, int]:
+    roles_new, reviews_new = parse_paperplaza_rtf(rtf_path)
+    existing = (
+        yaml.safe_load(SERVICE_OVERRIDES_PATH.read_text(encoding="utf-8"))
+        if SERVICE_OVERRIDES_PATH.exists()
+        else {}
+    ) or {}
+
+    roles: list[dict[str, Any]] = [
+        dict(r) for r in (existing.get("conference_roles") or []) if isinstance(r, dict)
+    ]
+    role_keys = {
+        (
+            int(r.get("year") or 0),
+            norm_title_key(str(r.get("conference") or "")),
+            norm_title_key(str(r.get("role_en") or r.get("role_pl") or "")),
+            norm_title_key(str(r.get("detail") or "")),
+        )
+        for r in roles
+    }
+    added_roles = 0
+    for r in roles_new:
+        k = (
+            int(r.get("year") or 0),
+            norm_title_key(str(r.get("conference") or "")),
+            norm_title_key(str(r.get("role_en") or r.get("role_pl") or "")),
+            norm_title_key(str(r.get("detail") or "")),
+        )
+        if k not in role_keys:
+            role_keys.add(k)
+            roles.append(r)
+            added_roles += 1
+
+    reviews: list[dict[str, Any]] = [
+        dict(r) for r in (existing.get("manual_reviews") or []) if isinstance(r, dict)
+    ]
+    rev_by_key = {
+        (str(r.get("kind") or "conference").lower(), norm_title_key(str(r.get("venue") or ""))): r
+        for r in reviews
+    }
+    updated_reviews = 0
+    for rev in reviews_new:
+        rk = (str(rev.get("kind") or "conference").lower(), norm_title_key(str(rev.get("venue") or "")))
+        if rk in rev_by_key:
+            cur = rev_by_key[rk]
+            merged_years = sorted(set(cur.get("years") or []) | set(rev.get("years") or []))
+            if cur.get("count") != rev.get("count") or cur.get("years") != merged_years:
+                cur["count"] = rev["count"]
+                cur["years"] = merged_years
+                updated_reviews += 1
+        else:
+            reviews.append(rev)
+            rev_by_key[rk] = rev
+            updated_reviews += 1
+
+    roles.sort(
+        key=lambda r: (
+            int(r.get("year") or 0),
+            str(r.get("conference") or "").lower(),
+            str(r.get("role_en") or "").lower(),
+        ),
+        reverse=True,
+    )
+    out = {"conference_roles": roles, "manual_reviews": reviews}
+    header = (
+        "# Manual conference roles and peer reviews not synced via ORCID (e.g. EasyChair, IFAC PaperPlaza).\n"
+        "# Merged automatically with ORCID `/peer-reviews` and `/services` by scripts/update_publications.py.\n\n"
+    )
+    SERVICE_OVERRIDES_PATH.write_text(
+        header + yaml.safe_dump(out, sort_keys=False, allow_unicode=True),
+        encoding="utf-8",
+    )
+    return added_roles, updated_reviews
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--dry-run", action="store_true", help="Print summary without writing files")
     ap.add_argument("--refresh-crossref", action="store_true", help="Re-fetch Crossref BibTeX even if cached")
     ap.add_argument("--allow-shrink", action="store_true", help="Allow fewer entries than currently in papers.bib")
+    ap.add_argument(
+        "--import-paperplaza",
+        type=Path,
+        default=None,
+        help="Import conference roles & review counts from an IFAC PaperPlaza ActRpt-*.rtf file into _data/service_overrides.yml",
+    )
     args = ap.parse_args()
+
+    if args.import_paperplaza is not None:
+        if not args.import_paperplaza.exists():
+            print(f"[ERROR] PaperPlaza RTF not found: {args.import_paperplaza}", file=sys.stderr)
+            return 1
+        if args.dry_run:
+            r_roles, r_revs = parse_paperplaza_rtf(args.import_paperplaza)
+            print(f"[DRY-RUN] PaperPlaza parsed: roles={len(r_roles)} reviews={len(r_revs)}")
+        else:
+            added_roles, updated_revs = merge_paperplaza_into_overrides(args.import_paperplaza)
+            print(f"Imported PaperPlaza RTF: added_roles={added_roles} updated_reviews={updated_revs}")
 
     extra_dois, aliases, per_entry_overrides, manual_entries = load_overrides()
     existing_by_doi = load_existing_bib(aliases)

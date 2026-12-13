@@ -1,60 +1,81 @@
-# Manual conference roles and peer reviews not synced via ORCID (e.g. EasyChair).
+# Manual conference roles and peer reviews not synced via ORCID (e.g. EasyChair, IFAC PaperPlaza).
 # Merged automatically with ORCID `/peer-reviews` and `/services` by scripts/update_publications.py.
 
 conference_roles:
-  - year: 2026
-    acronym: GCMM 2026
-    conference: 20th Global Congress on Manufacturing and Management
-    role_type: chair
-    role_pl: Przewodniczący sesji specjalnej (Track Chair)
-    role_en: Track Chair
-    detail: "SS14: Intelligent Methods and Tools Supporting Decision Making in Smart and Sustainable Production"
-    place_pl: Wrocław, Polska
-    place_en: Wrocław, Poland
-
-  - year: 2026
-    acronym: DCAI 2026
-    conference: 23rd International Conference on Distributed Computing and Artificial Intelligence
-    role_type: pc
-    role_pl: Członek Komitetu Programowego (PC Member)
-    role_en: Program Committee (PC) Member
-    detail: "Special Session on AI-driven methods for Multimodal Networks and Processes Modeling (AIMPM 2026)"
-    place_pl: Neapol, Włochy
-    place_en: Naples, Italy
-
-  - year: 2025
-    acronym: IMS 2025
-    conference: 15th IFAC Workshop on Intelligent Manufacturing Systems
-    role_type: org
-    role_pl: Członek Krajowego Komitetu Organizacyjnego (NOC)
-    role_en: National Organizing Committee (NOC) Member
-    place_pl: Koszalin, Polska
-    place_en: Koszalin, Poland
-
+- year: 2026
+  acronym: DCAI 2026
+  conference: 23rd International Conference on Distributed Computing and Artificial
+    Intelligence
+  role_type: pc
+  role_pl: Członek Komitetu Programowego (PC Member)
+  role_en: Program Committee (PC) Member
+  detail: Special Session on AI-driven methods for Multimodal Networks and Processes
+    Modeling (AIMPM 2026)
+  place_pl: Neapol, Włochy
+  place_en: Naples, Italy
+- year: 2026
+  acronym: GCMM 2026
+  conference: 20th Global Congress on Manufacturing and Management
+  role_type: chair
+  role_pl: Przewodniczący sesji specjalnej (Track Chair)
+  role_en: Track Chair
+  detail: 'SS14: Intelligent Methods and Tools Supporting Decision Making in Smart
+    and Sustainable Production'
+  place_pl: Wrocław, Polska
+  place_en: Wrocław, Poland
+- year: 2025
+  acronym: IMS 2025
+  conference: 15th IFAC Workshop on Intelligent Manufacturing Systems
+  role_type: chair
+  role_pl: Przewodniczący sesji (Session Chair)
+  role_en: Session Chair
+  detail: Regular session S2 (ThuBT1)
+  source: IFAC PaperPlaza
+  place_pl: Koszalin, Polska
+  place_en: Koszalin, Poland
+- year: 2025
+  acronym: IMS 2025
+  conference: 15th IFAC Workshop on Intelligent Manufacturing Systems
+  role_type: org
+  role_pl: Członek Krajowego Komitetu Organizacyjnego (NOC)
+  role_en: National Organizing Committee (NOC) Member
+  place_pl: Koszalin, Polska
+  place_en: Koszalin, Poland
 manual_reviews:
-  - venue: 20th Global Congress on Manufacturing and Management (GCMM)
-    acronym: GCMM 2026
-    kind: conference
-    years: [2026]
-    count: 4
-    role_pl: Recenzent zewnętrzny (EasyChair)
-    role_en: External Reviewer (EasyChair)
-    source: EasyChair
-
-  - venue: 18th International Conference on Computational Collective Intelligence (ICCCI)
-    acronym: ICCCI 2026
-    kind: conference
-    years: [2026]
-    count: 2
-    role_pl: Recenzent zewnętrzny (EasyChair)
-    role_en: External Reviewer (EasyChair)
-    source: EasyChair
-
-  - venue: 23rd International Conference on Distributed Computing and Artificial Intelligence (DCAI)
-    acronym: DCAI 2026
-    kind: conference
-    years: [2026]
-    count: 2
-    role_pl: Recenzent Komitetu Programowego (EasyChair)
-    role_en: Program Committee Reviewer (EasyChair)
-    source: EasyChair
+- venue: 20th Global Congress on Manufacturing and Management (GCMM)
+  acronym: GCMM 2026
+  kind: conference
+  years:
+  - 2026
+  count: 4
+  role_pl: Recenzent zewnętrzny (EasyChair)
+  role_en: External Reviewer (EasyChair)
+  source: EasyChair
+- venue: 18th International Conference on Computational Collective Intelligence (ICCCI)
+  acronym: ICCCI 2026
+  kind: conference
+  years:
+  - 2026
+  count: 2
+  role_pl: Recenzent zewnętrzny (EasyChair)
+  role_en: External Reviewer (EasyChair)
+  source: EasyChair
+- venue: 23rd International Conference on Distributed Computing and Artificial Intelligence
+    (DCAI)
+  acronym: DCAI 2026
+  kind: conference
+  years:
+  - 2026
+  count: 2
+  role_pl: Recenzent Komitetu Programowego (EasyChair)
+  role_en: Program Committee Reviewer (EasyChair)
+  source: EasyChair
+- venue: 15th IFAC Workshop on Intelligent Manufacturing Systems (IMS)
+  acronym: IMS 2025
+  kind: conference
+  years:
+  - 2025
+  count: 8
+  role_pl: Recenzent (IFAC PaperPlaza)
+  role_en: Reviewer (IFAC PaperPlaza)
+  source: IFAC PaperPlaza
